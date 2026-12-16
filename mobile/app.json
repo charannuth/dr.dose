@@ -15,7 +15,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.drdose.app",
-      "buildNumber": "65",
+      "buildNumber": "66",
       "entitlements": {
         "com.apple.developer.usernotifications.time-sensitive": true
       },
