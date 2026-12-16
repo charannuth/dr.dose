@@ -9,9 +9,9 @@ Use this account to log into the Dr. Dose app for testing (TestFlight/dev builds
 as the App Store review demo account:
 
 - Email: `testuser.drdose@gmail.com`
-- Password: `TestUser@123`
+- Password: not stored in the repo. It's in App Store Connect > App Review Information.
 
 This is a real Supabase auth user. It is also recorded in `docs/PROJECT_PAUSE.md`.
 
-Security note: these credentials are stored in the repo. If the repo is or becomes
-public, rotate the password and keep it only in App Store Connect's review-notes field.
+Security note: the repo is public, so never commit this account's password. Keep it only
+in App Store Connect's review-notes field.

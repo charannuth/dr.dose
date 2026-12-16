@@ -5,7 +5,7 @@ export function PrivacyPage() {
     <main className="page">
       <header className="page-header">
         <h2>Privacy policy</h2>
-        <p className="page-subtitle">Last updated: November 13, 2026</p>
+        <p className="page-subtitle">Last updated: December 16, 2026</p>
       </header>
 
       <section className="help-section">
@@ -56,7 +56,7 @@ export function PrivacyPage() {
           </li>
           <li>
             <strong>Device permissions</strong> — local notification permission for dose
-            reminders; photo library or camera for profile pictures and label scanning.
+            reminders; photo library or camera for profile pictures and on-device label scanning.
           </li>
         </ul>
       </section>
@@ -74,22 +74,31 @@ export function PrivacyPage() {
         <h3>Third-party services</h3>
         <p>
           We use Supabase for authentication and database hosting. Medication name search may
-          call the public NIH RxNorm API with the text you type. Drug interaction checks use a
-          local reference database in the app.
+          call the public NIH RxNorm API with the text you type.
         </p>
         <p>
-          <strong>Label scanning.</strong> When you scan a pharmacy label, text recognition
-          (OCR) always runs on your device. Before each scan the app asks whether you also want
-          to enhance the result with AI. Only if you choose that option, the recognized label
-          text (not the photo) is sent to Google&apos;s Gemini API to fill in more fields, such
-          as the medication name, strength, and directions. Label text can include health
-          information and, depending on the label, your name or your pharmacy&apos;s details.
-          Google processes it under the{' '}
+          <strong>Pharmacy label scanning.</strong> When you scan a label, the photo is read on
+          your device using the phone&rsquo;s built-in text recognition, and the drug name,
+          strength and directions are picked out on your device. The photo is never uploaded.
+          If the app can&rsquo;t make sense of a label, it asks &ldquo;Use AI to read this
+          label?&rdquo; Only if you tap <em>Use AI</em>, the text read from the label (not the
+          photo) is sent to Google&rsquo;s Gemini API to fill in the details. Before sending, the
+          app removes lines and numbers that identify you, such as patient and prescriber names,
+          addresses, phone numbers, dates and Rx numbers. Google processes this text under the{' '}
           <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">
-            Gemini API Additional Terms of Service
+            Gemini API terms
           </a>
-          . We do not send your account details with it, and we do not store the text on our
-          servers. If you choose on-device only, nothing from the scan leaves your phone.
+          . If you say no, nothing from the label leaves your device. You can also ask for AI
+          from the review screen; the same consent prompt is shown first.
+        </p>
+        <p>
+          <strong>Safety checks.</strong> After a scan, and when you add a medication, the app
+          checks the drug against your allergies, conditions and current medications. This uses a
+          reference database built into the app, plus public U.S. government drug references:
+          the drug&rsquo;s name may be sent to the NIH RxNorm API to identify it, and to the FDA
+          (openFDA) to fetch its official label. Your allergies, conditions and medication list
+          are never sent; they are compared with that information on your device. Results are
+          informational and are not medical advice.
         </p>
         <p>
           Local notifications use generic wording (they do not include medication names) so

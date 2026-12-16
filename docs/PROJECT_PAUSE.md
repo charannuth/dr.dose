@@ -17,7 +17,7 @@ Use this doc when you return to finish App Store shipping (or after the Mac wipe
 - With auto-release, it goes live shortly after approval. If manual release was chosen, click **Release** on the version page.
 
 ### If Apple rejects
-- Read the rejection in **App Review** / Resolution Center, fix, then rebuild + resubmit (see cheat sheet). Demo account must work: `testuser.drdose@gmail.com` / `TestUser@123`.
+- Read the rejection in **App Review** / Resolution Center, fix, then rebuild + resubmit (see cheat sheet). Demo account must work: `testuser.drdose@gmail.com` (password in App Store Connect, not in the repo).
 
 ---
 
@@ -32,7 +32,7 @@ Use this doc when you return to finish App Store shipping (or after the Mac wipe
 - **`eas submit` now automated** — `mobile/eas.json` has `submit.production.ios.ascAppId = 6780679549`; EAS already holds an App Store Connect API key, so `eas submit` works non-interactively (no Transporter needed anymore).
 - **Build 16 submitted to ASC** and confirmed live on TestFlight.
 - **App Store metadata** set: subtitle, description, keywords, support URL, category (Health & Fitness + Lifestyle), age rating 12+, App Privacy (Email/Health/Photos/User ID, linked, no tracking), content rights (no third-party), DSA = not a trader (excludes EU), pricing = Free, export compliance auto-cleared (`ITSAppUsesNonExemptEncryption: false`).
-- **App Review demo account:** `testuser.drdose@gmail.com` / `TestUser@123`
+- **App Review demo account:** `testuser.drdose@gmail.com` (password in App Store Connect, not in the repo)
 - **Screenshots:** iPhone 6.9" set uploaded; iPad 13" captured from local simulator (2064×2752).
 
 ---
